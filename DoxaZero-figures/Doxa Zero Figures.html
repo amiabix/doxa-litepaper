@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Doxa Zero · Product figures</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #F1EFEA; font-family: 'Geist', system-ui, sans-serif; color: #0B1220; }
+    * { box-sizing: border-box; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="dz-common.jsx"></script>
+  <script type="text/babel" src="figureZ1-architecture.jsx"></script>
+  <script type="text/babel" src="figureZ2-state.jsx"></script>
+  <script type="text/babel" src="figureZ3-lifecycle.jsx"></script>
+  <script type="text/babel" src="figureZ4-attestation.jsx"></script>
+  <script type="text/babel" src="figureZ5-view.jsx"></script>
+  <script type="text/babel" src="figureZ6-rotation.jsx"></script>
+
+  <script type="text/babel">
+    const { DesignCanvas, DCSection, DCArtboard } = window;
+
+    function App() {
+      return (
+        <DesignCanvas title="Doxa Zero · Product figures" subtitle="Six-figure system">
+          <DCSection id="z1" title="Figure Z1 — system architecture">
+            <DCArtboard id="arch" label="System architecture · custody / execution / settlement" width={1280} height={800}>
+              <window.FigureZ1 />
+            </DCArtboard>
+          </DCSection>
+          <DCSection id="z2" title="Figure Z2 — encrypted state model">
+            <DCArtboard id="state" label="Encrypted state · slot + metadata + AAD + threshold key" width={1280} height={640}>
+              <window.FigureZ2 />
+            </DCArtboard>
+          </DCSection>
+          <DCSection id="z3" title="Figure Z3 — lifecycles">
+            <DCArtboard id="lifecycle" label="Instruction & batch lifecycles · two-phase settlement" width={1280} height={640}>
+              <window.FigureZ3 />
+            </DCArtboard>
+          </DCSection>
+          <DCSection id="z4" title="Figure Z4 — attestation & shard release">
+            <DCArtboard id="attest" label="Attestation · dual verification · fail-closed release" width={1280} height={680}>
+              <window.FigureZ4 />
+            </DCArtboard>
+          </DCSection>
+          <DCSection id="z5" title="Figure Z5 — private reads">
+            <DCArtboard id="view" label="View oracles · quorum + freshness binding" width={1280} height={640}>
+              <window.FigureZ5 />
+            </DCArtboard>
+          </DCSection>
+          <DCSection id="z6" title="Figure Z6 — revocation & rotation">
+            <DCArtboard id="rotation" label="Runtime swap (no migration) · key rotation (proven re-encryption)" width={1280} height={680}>
+              <window.FigureZ6 />
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

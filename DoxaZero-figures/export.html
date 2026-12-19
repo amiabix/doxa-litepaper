@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Doxa Zero · figure export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #FBFAF6; }
+    * { box-sizing: border-box; }
+  </style>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" src="dz-common.jsx"></script>
+  <script type="text/babel" src="figureZ1-architecture.jsx"></script>
+  <script type="text/babel" src="figureZ2-state.jsx"></script>
+  <script type="text/babel" src="figureZ3-lifecycle.jsx"></script>
+  <script type="text/babel" src="figureZ4-attestation.jsx"></script>
+  <script type="text/babel" src="figureZ5-view.jsx"></script>
+  <script type="text/babel" src="figureZ6-rotation.jsx"></script>
+  <script type="text/babel">
+    const fig = new URLSearchParams(location.search).get('fig') || 'Z1';
+    const Cmp = window['Figure' + fig];
+    ReactDOM.createRoot(document.getElementById('root')).render(Cmp ? <Cmp /> : <div>unknown figure</div>);
+  </script>
+</body>
+</html>
